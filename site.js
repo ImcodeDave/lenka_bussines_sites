@@ -56,7 +56,11 @@ const titles = {
 document.title = `${content.name} ${content.subname} — ${titles[page]}`;
 document.body.classList.add(isAtelier ? "atelier" : "consulting", `variant-${variant}`);
 
-const brand = `<a class="brand" href="index.html" aria-label="Evlerra — přehled návrhů"><span class="brand-mark" aria-hidden="true">E<span class="brand-orbit orbit-one"></span><span class="brand-orbit orbit-two"></span></span><span class="brand-copy"><strong>${content.name}</strong><small>${content.subname}</small></span></a>`;
+function monogram(className) {
+  return `<svg class="${className}" viewBox="0 0 165 110" aria-hidden="true" focusable="false"><path class="monogram-e" d="M58 6H115L119 23C114 13 109 9 96 9H74V88C74 94 76 96 82 96H97C108 96 115 91 121 82L116 99H58C64 98 66 94 66 87V18C66 10 63 8 58 6Z"/><path class="monogram-swoosh" d="M4 99C22 76 42 57 62 45C80 34 98 30 111 32C132 34 150 48 159 64C145 50 128 41 110 38C91 35 73 42 55 54C36 67 19 83 4 99Z"/></svg>`;
+}
+
+const brand = `<a class="brand" href="index.html" aria-label="Evlerra — přehled návrhů">${monogram("brand-mark")}<span class="brand-copy"><strong>${content.name}</strong><small>${content.subname}</small></span></a>`;
 
 const foodArtwork = `<svg class="food-artwork" viewBox="0 0 500 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kresba sýra, uzeniny a bylinek">
   <circle cx="258" cy="210" r="181" stroke="currentColor" stroke-opacity=".22"/>
@@ -70,7 +74,7 @@ const foodArtwork = `<svg class="food-artwork" viewBox="0 0 500 430" fill="none"
   <path d="M376 24c-9 10-13 22-12 34m38 17c-15 0-27 4-36 11m-26-71c1 16 8 28 20 34m59-18c-12 11-21 25-22 39" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
 </svg>`;
 
-const consultingGraphic = `<div class="consulting-graphic" aria-hidden="true"><div class="graphic-ring ring-one"></div><div class="graphic-ring ring-two"></div><span class="graphic-e">E</span><span class="graphic-caption">EVLERRA / CONSULTING</span></div>`;
+const consultingGraphic = `<div class="consulting-graphic" aria-hidden="true"><div class="graphic-ring ring-one"></div><div class="graphic-ring ring-two"></div>${monogram("graphic-e")}<span class="graphic-caption">EVLERRA / CONSULTING</span></div>`;
 
 function hero() {
   if (page === "consulting-1") return `<section class="hero hero-c1"><div class="hero-content"><span class="eyebrow">${content.heroEyebrow}</span><h1>Čísla v pořádku.<br><em>Rozhodnutí s jistotou.</em></h1><p>Účetnictví, finanční řízení a poradenství pro chvíle, kdy potřebujete vidět souvislosti.</p><div class="hero-actions"><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a><a class="text-link" href="#sluzby">Prohlédnout služby <span class="link-dot" aria-hidden="true"></span></a></div></div>${consultingGraphic}<span class="hero-number">01 / 03</span></section>`;
@@ -119,7 +123,7 @@ function serviceSection() {
 
 function middleSection() {
   if (isAtelier) return `<section class="story section-wrap"><span class="eyebrow">Evlerra Atelier</span><div><h2>Opravdová radost<br><em>vzniká při tvoření.</em></h2><p>Atelier zve k poznávání výroby uzenin a sýrů v praktických kurzech. Stačí si vybrat téma, které vás láká, a zeptat se na nejbližší možnosti.</p><a class="text-link" href="${mailto}">Zeptat se na možnosti <span class="link-dot" aria-hidden="true"></span></a></div><span class="story-symbol" aria-hidden="true">✳</span></section>`;
-  return `<section class="story section-wrap"><span class="eyebrow">Evlerra Consulting</span><div><h2>Jasný pohled na věci,<br><em>které spolu souvisejí.</em></h2><p>Účetnictví, finanční řízení, podnikové poradenství a digitalizace se v praxi potkávají. Napište, které téma řešíte, a začněme od toho, co je právě důležité.</p><a class="text-link" href="${mailto}">Otevřít téma e-mailem <span class="link-dot" aria-hidden="true"></span></a></div><span class="story-symbol" aria-hidden="true">E</span></section>`;
+  return `<section class="story section-wrap"><span class="eyebrow">Evlerra Consulting</span><div><h2>Jasný pohled na věci,<br><em>které spolu souvisejí.</em></h2><p>Účetnictví, finanční řízení, podnikové poradenství a digitalizace se v praxi potkávají. Napište, které téma řešíte, a začněme od toho, co je právě důležité.</p><a class="text-link" href="${mailto}">Otevřít téma e-mailem <span class="link-dot" aria-hidden="true"></span></a></div>${monogram("story-symbol story-monogram")}</section>`;
 }
 
 function contactSection() {
