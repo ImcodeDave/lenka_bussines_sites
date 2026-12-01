@@ -1,0 +1,132 @@
+const page = document.body.dataset.page;
+const isAtelier = page.startsWith("atelier");
+const variant = Number(page.split("-")[1]);
+
+const email = "Evlerra.consulting@gmail.com";
+const phone = "+420 777 634 790";
+const phoneHref = "+420777634790";
+const inquirySubject = isAtelier ? "Dotaz na kurz Evlerra Atelier" : "Poptávka Evlerra Consulting";
+const mailto = `mailto:${email}?subject=${encodeURIComponent(inquirySubject)}`;
+
+const consultingServices = [
+  ["01", "Účetnictví a daňová agenda", "Přehled o číslech a souvisejících povinnostech."],
+  ["02", "Ekonomické poradenství", "Podklady pro promyšlená podnikatelská rozhodnutí."],
+  ["03", "Finanční řízení a controlling", "Souvislosti mezi výsledky, plánováním a řízením."],
+  ["04", "Podnikové poradenství", "Pohled na fungování firmy jako celku."],
+  ["05", "Digitalizace procesů a ERP", "Cesta k přehlednějším pracovním postupům."]
+];
+
+const atelierServices = [
+  ["01", "Kurzy výroby uzenin", "Poznejte tradiční postupy a radost z vlastní práce."],
+  ["02", "Kurzy výroby sýrů", "Objevte řemeslo, ve kterém záleží na každém kroku."],
+  ["03", "Praktické řemeslné workshopy", "Prostor učit se rukama a odnést si novou zkušenost."]
+];
+
+const content = isAtelier ? {
+  name: "EVLERRA",
+  subname: "ATELIER",
+  navLabel: "Atelier",
+  serviceLabel: "Kurzy",
+  heroEyebrow: "Kurzy výroby uzenin a sýrů",
+  contactHeading: "Přijďte tvořit.",
+  contactText: "Zajímají vás kurzy nebo termíny? Napište nám a domluvíme podrobnosti.",
+  cta: "Zeptat se na kurz",
+  services: atelierServices
+} : {
+  name: "EVLERRA",
+  subname: "CONSULTING s.r.o.",
+  navLabel: "Consulting",
+  serviceLabel: "Služby",
+  heroEyebrow: "Účetnictví · Finance · Poradenství",
+  contactHeading: "Začněme rozhovorem.",
+  contactText: "Popište nám, s čím potřebujete pomoci. Společně najdeme vhodný další krok.",
+  cta: "Napsat nezávazný dotaz",
+  services: consultingServices
+};
+
+const titles = {
+  "consulting-1": "Klidná autorita",
+  "consulting-2": "Jasná struktura",
+  "consulting-3": "Precizní perspektiva",
+  "atelier-1": "Poctivá dílna",
+  "atelier-2": "Radost z tvoření",
+  "atelier-3": "U jednoho stolu"
+};
+
+document.title = `${content.name} ${content.subname} — ${titles[page]}`;
+document.body.classList.add(isAtelier ? "atelier" : "consulting", `variant-${variant}`);
+
+const brand = `<a class="brand" href="index.html" aria-label="Evlerra — přehled návrhů"><span class="brand-mark" aria-hidden="true">E<span class="brand-orbit orbit-one"></span><span class="brand-orbit orbit-two"></span></span><span class="brand-copy"><strong>${content.name}</strong><small>${content.subname}</small></span></a>`;
+
+const foodArtwork = `<svg class="food-artwork" viewBox="0 0 500 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kresba sýra, uzeniny a bylinek">
+  <circle cx="258" cy="210" r="181" stroke="currentColor" stroke-opacity=".22"/>
+  <circle cx="258" cy="210" r="151" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="2 10"/>
+  <path d="M91 245c39-57 105-85 177-68 19 5 31 16 31 31v76c-59-7-125 12-181 59-15-30-24-64-27-98Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M91 245c64 24 141 35 208 39M118 343c10-40 69-93 181-135" stroke="currentColor" stroke-width="3"/>
+  <circle cx="182" cy="255" r="12" stroke="currentColor" stroke-width="3"/><circle cx="242" cy="243" r="7" stroke="currentColor" stroke-width="3"/><circle cx="142" cy="291" r="5" fill="currentColor"/>
+  <path d="M238 146c20-32 58-43 92-26l104 51c18 9 23 30 13 44l-9 13c-11 17-28 25-47 20l-106-30c-36-10-57-43-47-72Z" stroke="currentColor" stroke-width="3"/>
+  <path d="M238 146c32 24 55 42 47 72M259 140l42 35m-15-47 42 38m-14-36 43 40m-15-27 40 37m-13-24 39 36m-12-22 30 28" stroke="currentColor" stroke-width="2"/>
+  <path d="M328 100c26-27 44-50 47-80m-32 64c21-11 41-13 57-9m-35-27c-17-10-22-21-26-35m39 41c13-17 26-23 41-24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <path d="M376 24c-9 10-13 22-12 34m38 17c-15 0-27 4-36 11m-26-71c1 16 8 28 20 34m59-18c-12 11-21 25-22 39" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+
+const consultingGraphic = `<div class="consulting-graphic" aria-hidden="true"><div class="graphic-ring ring-one"></div><div class="graphic-ring ring-two"></div><span class="graphic-e">E</span><span class="graphic-caption">EVLERRA / CONSULTING</span></div>`;
+
+function hero() {
+  if (page === "consulting-1") return `<section class="hero hero-c1"><div class="hero-content"><span class="eyebrow">${content.heroEyebrow}</span><h1>Čísla v pořádku.<br><em>Rozhodnutí s jistotou.</em></h1><p>Účetnictví, finanční řízení a poradenství pro chvíle, kdy potřebujete vidět souvislosti.</p><div class="hero-actions"><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a><a class="text-link" href="#sluzby">Prohlédnout služby <span class="link-dot" aria-hidden="true"></span></a></div></div>${consultingGraphic}<span class="hero-number">01 / 03</span></section>`;
+  if (page === "consulting-2") return `<section class="hero hero-c2"><div class="hero-content"><span class="eyebrow">${content.heroEyebrow}</span><h1>Více prostoru<br><em>pro vaše podnikání.</em></h1><p>Od účetnictví po digitalizaci procesů. Přehledná podpora pro každodenní provoz i důležitá rozhodnutí.</p><div class="hero-actions"><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a><a class="text-link" href="#sluzby">Co pro vás můžeme řešit <span class="link-dot" aria-hidden="true"></span></a></div></div><div class="hero-aside"><span>Oblasti spolupráce</span><div><b>01</b> Účetnictví a daně</div><div><b>02</b> Finance a controlling</div><div><b>03</b> Procesy a ERP</div><strong>Smysluplná čísla.<br>Jasnější rozhodnutí.</strong></div><span class="hero-number">02 / 03</span></section>`;
+  if (page === "consulting-3") return `<section class="hero hero-c3"><span class="eyebrow">${content.heroEyebrow}</span><div class="hero-orbit" aria-hidden="true"></div><h1>Finance, které<br><em>dávají směr.</em></h1><p>Propojujeme pohled na čísla, procesy a podnikání do jednoho srozumitelného celku.</p><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a><div class="hero-bottom"><span>01 — Účetnictví</span><span>02 — Poradenství</span><span>03 — Digitalizace</span></div><span class="hero-number">03 / 03</span></section>`;
+  if (page === "atelier-1") return `<section class="hero hero-a1"><div class="hero-content"><span class="eyebrow">${content.heroEyebrow}</span><h1>Řemeslo, které<br><em>si odnesete domů.</em></h1><p>Vůně, chutě a práce vlastníma rukama. Objevte kurzy výroby uzenin, sýrů a další praktické workshopy.</p><div class="hero-actions"><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a><a class="text-link" href="#kurzy">Prohlédnout kurzy <span class="link-dot" aria-hidden="true"></span></a></div></div><div class="hero-art">${foodArtwork}<span>Vlastnoručně<br>má největší chuť.</span></div><span class="hero-number">01 / 03</span></section>`;
+  if (page === "atelier-2") return `<section class="hero hero-a2"><div class="hero-content"><span class="eyebrow">${content.heroEyebrow}</span><h1>Zkuste to<br><em>vlastníma rukama.</em></h1><p>Od první suroviny až po radost z hotového výrobku. Kurzy a workshopy pro všechny, kdo chtějí tvořit.</p><div class="hero-actions"><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a><a class="text-link" href="#kurzy">Vybrat téma <span class="link-dot" aria-hidden="true"></span></a></div></div><div class="workshop-stamp" aria-hidden="true"><span>EVLERRA</span><strong>ATELIER</strong><small>kurzy &amp; řemeslo</small></div><span class="hero-number">02 / 03</span></section>`;
+  return `<section class="hero hero-a3"><span class="eyebrow">${content.heroEyebrow}</span><h1>Čas věnovaný<br><em>dobrému řemeslu.</em></h1><p>Setkejte se u práce, která voní, chutná a dává smysl. Vyberte si kurz podle toho, co byste si rádi vyzkoušeli.</p><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a><div class="hero-art">${foodArtwork}</div><span class="hero-number">03 / 03</span></section>`;
+}
+
+function photoSlot(label, extraClass = "") {
+  return `<div class="photo-slot ${extraClass}" role="img" aria-label="Místo pro fotografii: ${label}"><span class="photo-plus" aria-hidden="true">+</span><span class="photo-label">Prostor pro fotografii <small>${label}</small></span></div>`;
+}
+
+function serviceItem([number, title, description]) {
+  return `<article class="service-item"><span class="service-number">${number}</span><div><h3>${title}</h3><p>${description}</p></div></article>`;
+}
+
+function serviceIntro() {
+  const heading = isAtelier ? "Co můžete objevit" : "V čem vám můžeme pomoci";
+  const intro = isAtelier ? "Tři cesty k řemeslu. Konkrétní termíny a podrobnosti vám rádi sdělíme na dotaz." : "Pět oblastí, které spolu souvisejí. Vyberte si téma, se kterým právě potřebujete pohnout.";
+  return `<div class="section-intro"><span class="eyebrow">${isAtelier ? "Nabídka kurzů" : "Oblasti spolupráce"}</span><h2>${heading}</h2><p>${intro}</p></div>`;
+}
+
+function serviceSection() {
+  const id = isAtelier ? "kurzy" : "sluzby";
+  const [first, second, third, fourth, fifth] = content.services;
+  let layout;
+
+  if (page === "consulting-1") {
+    layout = `${serviceIntro()}<div class="service-list">${content.services.map(serviceItem).join("")}</div>${photoSlot("Pracovní prostředí / detail", "photo-c1")}`;
+  } else if (page === "consulting-2") {
+    layout = `${serviceIntro()}<div class="service-c2-board">${photoSlot("Prostředí firmy", "photo-c2")}${content.services.map(serviceItem).join("")}</div>`;
+  } else if (page === "consulting-3") {
+    layout = `${serviceIntro()}<div class="service-c3-grid">${content.services.map(serviceItem).join("")}${photoSlot("Setkání / spolupráce", "photo-c3")}</div>`;
+  } else if (page === "atelier-1") {
+    layout = `${serviceIntro()}<div class="service-a1-layout"><div class="photo-stack">${photoSlot("Z kurzu výroby", "photo-a1-main")}${photoSlot("Detail řemesla", "photo-a1-small")}</div><div class="course-tiles">${content.services.map(serviceItem).join("")}</div></div>`;
+  } else if (page === "atelier-2") {
+    layout = `${serviceIntro()}<div class="service-a2-grid">${photoSlot("Moment z workshopu", "photo-a2-main")}${serviceItem(first)}${serviceItem(second)}${serviceItem(third)}${photoSlot("Suroviny / ruce při práci", "photo-a2-wide")}</div>`;
+  } else {
+    layout = `${serviceIntro()}<div class="service-a3-rows">${[first, second, third].map((item, index) => `<div class="course-row">${photoSlot(["Výroba uzenin", "Výroba sýrů", "Řemeslný workshop"][index], "photo-a3")}${serviceItem(item)}</div>`).join("")}</div>`;
+  }
+
+  return `<section class="services services-${isAtelier ? "a" : "c"}${variant} section-wrap" id="${id}">${layout}</section>`;
+}
+
+function middleSection() {
+  if (isAtelier) return `<section class="story section-wrap"><span class="eyebrow">Evlerra Atelier</span><div><h2>Opravdová radost<br><em>vzniká při tvoření.</em></h2><p>Atelier zve k poznávání výroby uzenin a sýrů v praktických kurzech. Stačí si vybrat téma, které vás láká, a zeptat se na nejbližší možnosti.</p><a class="text-link" href="${mailto}">Zeptat se na možnosti <span class="link-dot" aria-hidden="true"></span></a></div><span class="story-symbol" aria-hidden="true">✳</span></section>`;
+  return `<section class="story section-wrap"><span class="eyebrow">Evlerra Consulting</span><div><h2>Jasný pohled na věci,<br><em>které spolu souvisejí.</em></h2><p>Účetnictví, finanční řízení, podnikové poradenství a digitalizace se v praxi potkávají. Napište, které téma řešíte, a začněme od toho, co je právě důležité.</p><a class="text-link" href="${mailto}">Otevřít téma e-mailem <span class="link-dot" aria-hidden="true"></span></a></div><span class="story-symbol" aria-hidden="true">E</span></section>`;
+}
+
+function contactSection() {
+  return `<section class="contact section-wrap" id="kontakt"><div><span class="eyebrow">Kontakt</span><h2>${content.contactHeading}</h2><p>${content.contactText}</p><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a></div><div class="contact-details"><span>Napište nebo zavolejte</span><a href="mailto:${email}">${email}</a><a href="tel:${phoneHref}">${phone}</a>${isAtelier ? "<small>Provozovatel: Evlerra Consulting s.r.o.</small>" : ""}</div></section>`;
+}
+
+const currentBrand = isAtelier ? "atelier" : "consulting";
+const variantLinks = [1, 2, 3].map(number => `<a href="${currentBrand}-${number}.html" ${number === variant ? 'aria-current="page"' : ""}>${String(number).padStart(2, "0")}</a>`).join("");
+
+document.body.innerHTML = `<a class="skip-link" href="#hlavni-obsah">Přejít na obsah</a><header class="site-header">${brand}<nav aria-label="Hlavní navigace"><a href="#${isAtelier ? "kurzy" : "sluzby"}">${content.serviceLabel}</a><a href="#kontakt">Kontakt</a><a class="header-contact" href="${mailto}">Napsat nám <span class="link-dot" aria-hidden="true"></span></a></nav></header><main id="hlavni-obsah">${hero()}${serviceSection()}${middleSection()}${contactSection()}</main><footer class="site-footer"><span>© Evlerra ${isAtelier ? "Atelier" : "Consulting s.r.o."}</span><div><a href="index.html">Všech šest návrhů</a><span class="variant-switch" aria-label="Varianty návrhu">${variantLinks}</span></div></footer>`;
