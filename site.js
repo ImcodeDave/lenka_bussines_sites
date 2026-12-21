@@ -13,7 +13,8 @@ const consultingServices = [
   ["02", "Ekonomické poradenství", "Podklady pro promyšlená podnikatelská rozhodnutí."],
   ["03", "Finanční řízení a controlling", "Souvislosti mezi výsledky, plánováním a řízením."],
   ["04", "Podnikové poradenství", "Pohled na fungování firmy jako celku."],
-  ["05", "Digitalizace procesů a ERP", "Cesta k přehlednějším pracovním postupům."]
+  ["05", "Digitalizace procesů a ERP", "Cesta k přehlednějším pracovním postupům."],
+  ["06", "Mzdová agenda", "Zpracování mezd a související administrativa."]
 ];
 
 const atelierServices = [
@@ -99,7 +100,7 @@ function serviceItem([number, title, description]) {
 
 function serviceIntro() {
   const heading = isAtelier ? "Co můžete objevit" : "V čem vám můžeme pomoci";
-  const intro = isAtelier ? "Tři cesty k řemeslu. Konkrétní termíny a podrobnosti vám rádi sdělíme na dotaz." : "Pět oblastí, které spolu souvisejí. Vyberte si téma, se kterým právě potřebujete pohnout.";
+  const intro = isAtelier ? "Tři cesty k řemeslu. Konkrétní termíny a podrobnosti vám rádi sdělíme na dotaz." : "Šest oblastí, které spolu souvisejí. Vyberte si téma, se kterým právě potřebujete pohnout.";
   return `<div class="section-intro"><span class="eyebrow">${isAtelier ? "Nabídka kurzů" : "Oblasti spolupráce"}</span><h2>${heading}</h2><p>${intro}</p></div>`;
 }
 
@@ -109,7 +110,7 @@ function serviceSection() {
   let layout;
 
   if (page === "consulting-1") {
-    layout = `${serviceIntro()}<div class="service-c1-grid">${content.services.map(serviceItem).join("")}${photoSlot("Pracovní prostředí / detail", "photo-c1")}</div>`;
+    layout = `${serviceIntro()}<div class="service-c1-grid">${content.services.map(serviceItem).join("")}</div>`;
   } else if (page === "consulting-2") {
     layout = `${serviceIntro()}<div class="service-c2-board">${photoSlot("Prostředí firmy", "photo-c2")}${content.services.map(serviceItem).join("")}</div>`;
   } else if (page === "consulting-3") {

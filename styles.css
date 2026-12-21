@@ -318,8 +318,6 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
 .service-c1-grid .service-item h3{max-width:540px;font-size:clamp(28px,3vw,44px);line-height:1.08;color:#f6eee3;margin-bottom:16px}
 .service-c1-grid .service-item p{font-size:15px;line-height:1.55;color:#c5d0d5;max-width:510px}
 .service-c1-grid .service-number{font-size:13px;color:#d5b17d;padding-top:0}
-.service-c1-grid .photo-c1{min-height:300px;background:#163142;color:#c9ae86;border-color:#bca47f6b}
-.service-c1-grid .photo-c1 .photo-label{color:#e5d7c2}
 .services-c2,.services-c3,.services-a2,.services-a3{display:block}
 .services-c2 .section-intro,.services-a2 .section-intro{display:grid;grid-template-columns:1.15fr 1fr;column-gap:8%;align-items:end;margin-bottom:42px}
 .services-c2 .section-intro .eyebrow,.services-a2 .section-intro .eyebrow{grid-column:1/-1}
@@ -440,7 +438,7 @@ h1,h2{font-family:Georgia,'Times New Roman',serif}
   .service-c1-grid,.service-c2-board,.service-c3-grid,.service-a2-grid{grid-template-columns:1fr}
   .services-c1 .section-intro{margin-bottom:38px}
   .service-c1-grid{gap:14px}
-  .service-c1-grid .service-item,.service-c1-grid .photo-c1{min-height:255px}
+  .service-c1-grid .service-item{min-height:255px}
   .service-c1-grid .service-item h3{font-size:31px}
   .service-c1-grid .service-item p{font-size:14px}
   .experience-c1,.experience-c2,.experience-c3{padding:75px 6%}
