@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#102131">
   <meta name="description" content="Evlerra Consulting: účetnictví, daňová a mzdová agenda, finanční řízení a podnikové poradenství.">
   <title>Evlerra Consulting — účetnictví, finance a poradenství</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="contact.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="contact.js?v=3" defer></script>
 </head>
 <body class="consulting variant-1">
   <a class="skip-link" href="#hlavni-obsah">
@@ -99,9 +99,6 @@
       </div>
       <div class="service-c1-grid">
         <article class="service-item">
-          <span class="service-number">
-            01
-          </span>
           <div>
             <h3>
               Účetnictví a daňová agenda
@@ -112,9 +109,6 @@
           </div>
         </article>
         <article class="service-item">
-          <span class="service-number">
-            02
-          </span>
           <div>
             <h3>
               Ekonomické poradenství
@@ -125,9 +119,6 @@
           </div>
         </article>
         <article class="service-item">
-          <span class="service-number">
-            03
-          </span>
           <div>
             <h3>
               Finanční řízení a controlling
@@ -138,9 +129,6 @@
           </div>
         </article>
         <article class="service-item">
-          <span class="service-number">
-            04
-          </span>
           <div>
             <h3>
               Podnikové poradenství
@@ -151,9 +139,6 @@
           </div>
         </article>
         <article class="service-item">
-          <span class="service-number">
-            05
-          </span>
           <div>
             <h3>
               Digitalizace procesů a ERP
@@ -164,9 +149,6 @@
           </div>
         </article>
         <article class="service-item">
-          <span class="service-number">
-            06
-          </span>
           <div>
             <h3>
               Mzdová agenda
@@ -263,21 +245,21 @@
         <label for="contact-name">
           Vaše jméno
         </label>
-        <input id="contact-name" name="jmeno" type="text" autocomplete="name" required>
+        <input id="contact-name" name="jmeno" type="text" autocomplete="name" minlength="2" maxlength="80" required>
         <label for="contact-email">
           Váš e-mail
         </label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" required>
+        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
         <label for="contact-message">
           S čím potřebujete pomoci?
         </label>
-        <textarea id="contact-message" name="zprava" rows="5" required></textarea>
+        <textarea id="contact-message" name="zprava" rows="5" maxlength="2000" required></textarea>
         <button class="button primary" type="submit">
           Otevřít e-mail k odeslání
           <span class="link-dot" aria-hidden="true"></span>
         </button>
         <p class="form-hint">
-          Formulář připraví zprávu ve vaší e-mailové aplikaci.
+          Všechna tři pole jsou povinná. Formulář připraví zprávu ve vaší e-mailové aplikaci.
         </p>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
@@ -287,8 +269,9 @@
     <span>
       © Evlerra Consulting s.r.o.
     </span>
-    <a href="#top">
+    <a class="back-to-top" href="#top">
       Zpět nahoru
+      <span class="link-dot" aria-hidden="true"></span>
     </a>
   </footer>
 </body>

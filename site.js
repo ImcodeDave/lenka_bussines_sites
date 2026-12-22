@@ -94,8 +94,8 @@ function photoSlot(label, extraClass = "") {
   return `<div class="photo-slot ${extraClass}" role="img" aria-label="Místo pro fotografii: ${label}"><span class="photo-plus" aria-hidden="true">+</span><span class="photo-label">Prostor pro fotografii <small>${label}</small></span></div>`;
 }
 
-function serviceItem([number, title, description]) {
-  return `<article class="service-item"><span class="service-number">${number}</span><div><h3>${title}</h3><p>${description}</p></div></article>`;
+function serviceItem([number, title, description], includeNumber = true) {
+  return `<article class="service-item">${includeNumber ? `<span class="service-number">${number}</span>` : ""}<div><h3>${title}</h3><p>${description}</p></div></article>`;
 }
 
 function serviceIntro() {
@@ -110,7 +110,7 @@ function serviceSection() {
   let layout;
 
   if (page === "consulting-1") {
-    layout = `${serviceIntro()}<div class="service-c1-grid">${content.services.map(serviceItem).join("")}</div>`;
+    layout = `${serviceIntro()}<div class="service-c1-grid">${content.services.map(item => serviceItem(item, false)).join("")}</div>`;
   } else if (page === "consulting-2") {
     layout = `${serviceIntro()}<div class="service-c2-board">${photoSlot("Prostředí firmy", "photo-c2")}${content.services.map(serviceItem).join("")}</div>`;
   } else if (page === "consulting-3") {
@@ -144,7 +144,7 @@ function middleSection() {
 
 function contactSection() {
   if (page === "atelier-1") return `<section class="atelier-contact" id="kontakt"><div><span class="eyebrow">Kontakt</span><h2>Máte vybraný kurz?</h2><p>Napište nám a domluvíme podrobnosti.</p></div><div class="atelier-contact-actions"><a class="button primary" href="${mailto}">Mám zájem o kurz</a><a href="tel:${phoneHref}">${phone}</a><a href="mailto:${email}">${email}</a><small>Provozovatel: Evlerra Consulting s.r.o.</small></div></section>`;
-  if (page === "consulting-1" || page === "consulting-3") return `<section class="contact contact-form-section section-wrap" id="kontakt"><div class="contact-intro"><span class="eyebrow">Kontakt</span><h2>${content.contactHeading}</h2><p>${content.contactText}</p><div class="contact-details"><span>Napište nebo zavolejte</span><a href="mailto:${email}">${email}</a><a href="tel:${phoneHref}">${phone}</a></div></div><form class="contact-form" action="mailto:${email}" method="post" enctype="text/plain"><h3>Napište nám</h3><label for="contact-name">Vaše jméno</label><input id="contact-name" name="jmeno" type="text" autocomplete="name" required><label for="contact-email">Váš e-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" required><label for="contact-message">S čím potřebujete pomoci?</label><textarea id="contact-message" name="zprava" rows="5" required></textarea><button class="button primary" type="submit">Otevřít e-mail k odeslání <span class="link-dot" aria-hidden="true"></span></button><p class="form-hint">Formulář připraví zprávu ve vaší e-mailové aplikaci.</p><p class="form-status" role="status" aria-live="polite"></p></form></section>`;
+  if (page === "consulting-1" || page === "consulting-3") return `<section class="contact contact-form-section section-wrap" id="kontakt"><div class="contact-intro"><span class="eyebrow">Kontakt</span><h2>${content.contactHeading}</h2><p>${content.contactText}</p><div class="contact-details"><span>Napište nebo zavolejte</span><a href="mailto:${email}">${email}</a><a href="tel:${phoneHref}">${phone}</a></div></div><form class="contact-form" action="mailto:${email}" method="post" enctype="text/plain"><h3>Napište nám</h3><label for="contact-name">Vaše jméno</label><input id="contact-name" name="jmeno" type="text" autocomplete="name" minlength="2" maxlength="80" required><label for="contact-email">Váš e-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required><label for="contact-message">S čím potřebujete pomoci?</label><textarea id="contact-message" name="zprava" rows="5" maxlength="2000" required></textarea><button class="button primary" type="submit">Otevřít e-mail k odeslání <span class="link-dot" aria-hidden="true"></span></button><p class="form-hint">Všechna tři pole jsou povinná. Formulář připraví zprávu ve vaší e-mailové aplikaci.</p><p class="form-status" role="status" aria-live="polite"></p></form></section>`;
   return `<section class="contact section-wrap" id="kontakt"><div><span class="eyebrow">Kontakt</span><h2>${content.contactHeading}</h2><p>${content.contactText}</p><a class="button primary" href="${mailto}">${content.cta} <span class="link-dot" aria-hidden="true"></span></a></div><div class="contact-details"><span>Napište nebo zavolejte</span><a href="mailto:${email}">${email}</a><a href="tel:${phoneHref}">${phone}</a>${isAtelier ? "<small>Provozovatel: Evlerra Consulting s.r.o.</small>" : ""}</div></section>`;
 }
 
@@ -158,7 +158,7 @@ const navigation = page === "consulting-1"
   : `<a href="#${isAtelier ? "kurzy" : "sluzby"}">${content.serviceLabel}</a><a href="#kontakt">Kontakt</a><a class="header-contact" href="${mailto}">Napsat nám <span class="link-dot" aria-hidden="true"></span></a>`;
 
 const footer = page === "consulting-1"
-  ? `<footer class="site-footer"><span>© Evlerra Consulting s.r.o.</span><a href="#top">Zpět nahoru</a></footer>`
+  ? `<footer class="site-footer"><span>© Evlerra Consulting s.r.o.</span><a class="back-to-top" href="#top">Zpět nahoru <span class="link-dot" aria-hidden="true"></span></a></footer>`
   : `<footer class="site-footer"><span>© Evlerra ${isAtelier ? "Atelier" : "Consulting s.r.o."}</span><div><a href="index.html">Všech šest návrhů</a><span class="variant-switch" aria-label="Varianty návrhu">${variantLinks}</span></div></footer>`;
 
 document.body.innerHTML = `<a class="skip-link" href="#hlavni-obsah">Přejít na obsah</a><header class="site-header" id="top">${brand}<nav aria-label="Hlavní navigace">${navigation}</nav></header><main id="hlavni-obsah">${hero()}${serviceSection()}${experienceSection()}${middleSection()}${contactSection()}</main>${footer}`;
@@ -166,18 +166,73 @@ document.body.innerHTML = `<a class="skip-link" href="#hlavni-obsah">Přejít na
 const contactForm = document.querySelector(".contact-form");
 
 if (contactForm) {
+  const nameField = contactForm.elements.namedItem("jmeno");
+  const emailField = contactForm.elements.namedItem("email");
+  const messageField = contactForm.elements.namedItem("zprava");
+  const namePattern = /^[\p{L}\p{M}\p{N} .'-]{2,80}$/u;
+  const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+  const cooldownMs = 60_000;
+  const cooldownKey = "evlerra-contact-last-draft";
+  let lastDraftAt = 0;
+
+  const readLastDraft = () => {
+    try {
+      return Number(window.localStorage.getItem(cooldownKey)) || lastDraftAt;
+    } catch {
+      return lastDraftAt;
+    }
+  };
+
+  const storeLastDraft = time => {
+    lastDraftAt = time;
+    try {
+      window.localStorage.setItem(cooldownKey, String(time));
+    } catch {
+      return;
+    }
+  };
+
+  for (const field of [nameField, emailField, messageField]) {
+    field.addEventListener("input", () => field.setCustomValidity(""));
+  }
+
   contactForm.addEventListener("submit", event => {
     event.preventDefault();
+    const senderName = nameField.value.trim();
+    const senderEmail = emailField.value.trim();
+    const message = messageField.value.trim();
+
+    nameField.setCustomValidity(namePattern.test(senderName) ? "" : "Jméno musí mít 2 až 80 běžných znaků.");
+    emailField.setCustomValidity(emailPattern.test(senderEmail) ? "" : "Zadejte platný e-mail s běžnými znaky.");
+    messageField.setCustomValidity(message ? "" : "Napište prosím zprávu.");
     if (!contactForm.reportValidity()) return;
 
-    const formData = new FormData(contactForm);
-    const senderName = String(formData.get("jmeno")).trim();
-    const senderEmail = String(formData.get("email")).trim();
-    const message = String(formData.get("zprava")).trim();
+    const now = Date.now();
+    const remaining = Math.max(0, Math.min(cooldownMs, cooldownMs - (now - readLastDraft())));
+    if (remaining > 0) {
+      contactForm.querySelector(".form-status").textContent = `Další e-mail můžete připravit za ${Math.ceil(remaining / 1000)} sekund.`;
+      return;
+    }
+
+    storeLastDraft(now);
     const body = `Jméno: ${senderName}\nE-mail: ${senderEmail}\n\n${message}`;
     const draftUrl = `mailto:${email}?subject=${encodeURIComponent(inquirySubject)}&body=${encodeURIComponent(body)}`;
 
     contactForm.querySelector(".form-status").textContent = "E-mailová aplikace by se měla otevřít s připravenou zprávou. Zprávu je ještě potřeba odeslat.";
     window.location.href = draftUrl;
   });
+}
+
+const backToTop = document.querySelector(".back-to-top");
+
+if (backToTop) {
+  const updateBackToTop = () => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    backToTop.classList.toggle("is-visible", scrollableHeight > 0 && window.scrollY / scrollableHeight >= 0.7);
+  };
+
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  window.addEventListener("resize", updateBackToTop);
+  window.addEventListener("pageshow", updateBackToTop);
+  updateBackToTop();
 }
